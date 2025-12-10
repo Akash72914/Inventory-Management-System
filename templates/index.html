@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Dashboard</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-6xl mx-auto py-10">
+
+        <h1 class="text-4xl font-bold text-gray-800 mb-6">📦 Inventory Dashboard</h1>
+
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
+                <h2 class="text-gray-600">Total Products</h2>
+                <p id="totalProducts" class="text-3xl font-semibold mt-3">0</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
+                <h2 class="text-gray-600">Total Items Sold</h2>
+                <p id="itemsSold" class="text-3xl font-semibold mt-3">0</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
+                <h2 class="text-gray-600">Revenue (₹)</h2>
+                <p id="revenue" class="text-3xl font-semibold mt-3">0</p>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-4 mb-6">
+            <button onclick="openAddModal()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">Add Product</button>
+            <button onclick="openSellModal()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">Sell</button>
+            <button onclick="openRestockModal()" class="bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition">Restock</button>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-2xl font-semibold mb-4">Inventory</h2>
+
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-gray-200 text-left">
+                        <th class="p-3">ID</th>
+                        <th class="p-3">Name</th>
+                        <th class="p-3">Price</th>
+                        <th class="p-3">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
